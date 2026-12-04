@@ -14,7 +14,7 @@
 
 需要 Node.js 22.20 或更高版本。
 
-项目级安装（默认，写入项目的 `.agents/skills/` 并链接到已检测到的 agent）：
+项目级安装（默认，安装到当前项目；选择多个 agent 时写入 `.agents/skills/` 并链接到各 agent 目录）：
 
 ```bash
 npx skills add xthon-proton/xthon-toolset

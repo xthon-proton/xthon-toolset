@@ -38,18 +38,13 @@ description: 将 JSON、JSON Schema、DDL、表字段或转换契约整理为字
 1. `*.mapping.json`：机器可读的映射清单，也是事实来源。
 2. `*.mapping.html`：自包含、可离线打开的交互图。
 
-生成命令：
+生成命令（`skill_dir` 是本 `SKILL.md` 所在目录，例如 `.agents/skills/field-mapping-diagram`、`.claude/skills/field-mapping-diagram`，用户级安装则在 `$HOME` 下）：
 
 ```bash
-python3 .agents/skills/field-mapping-diagram/scripts/render_mapping.py \
+skill_dir="<directory containing this SKILL.md>"
+python3 "$skill_dir/scripts/render_mapping.py" \
   path/to/example.mapping.json \
   --output path/to/example.mapping.html
-```
-
-若 skill 安装在用户目录，可将路径替换为：
-
-```text
-$HOME/.agents/skills/field-mapping-diagram/scripts/render_mapping.py
 ```
 
 ## Mapping manifest

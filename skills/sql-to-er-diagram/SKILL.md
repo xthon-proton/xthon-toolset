@@ -19,30 +19,26 @@ Generate ERDs entirely on this machine. Treat schemas, diagrams, table names, co
 
 ## Generate an ERD
 
-1. Install or refresh the renderer only once, without passing any schema or diagram data:
+1. Install or refresh the renderer only once, without passing any schema or diagram data. Scripts live in `scripts/` next to this `SKILL.md`; set `skill_dir` to that directory (for example `.agents/skills/sql-to-er-diagram`, `.claude/skills/sql-to-er-diagram`, or the same paths under `$HOME`):
 
    ```bash
-   # Project install
-   .agents/skills/sql-to-er-diagram/scripts/install-renderer.sh
-   # Global install
-   "$HOME/.agents/skills/sql-to-er-diagram/scripts/install-renderer.sh"
+   skill_dir="<directory containing this SKILL.md>"
+   "$skill_dir/scripts/install-renderer.sh"
    ```
 
 2. Select the authoritative local schema. Prefer DDL containing explicit `PRIMARY KEY` and `FOREIGN KEY` constraints.
 3. Render it through the offline wrapper:
 
    ```bash
-   # Project install
-   .agents/skills/sql-to-er-diagram/scripts/render-erd.sh path/to/schema.sql
-   # Global install
-   "$HOME/.agents/skills/sql-to-er-diagram/scripts/render-erd.sh" path/to/schema.sql
+   skill_dir="<directory containing this SKILL.md>"
+   "$skill_dir/scripts/render-erd.sh" path/to/schema.sql
    ```
 
 4. The default output is `diagrams/<schema-name>.erd.svg`. Override it with `ERD_OUTPUT`:
 
    ```bash
    ERD_OUTPUT=docs/database/orders.erd.svg \
-     .agents/skills/sql-to-er-diagram/scripts/render-erd.sh \
+     "$skill_dir/scripts/render-erd.sh" \
      schema/orders.sql --theme=light --direction=TB --spacing=spacious
    ```
 
